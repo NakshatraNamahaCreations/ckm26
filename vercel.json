@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "next build",
+  "outputDirectory": "out",
+  "functions": {
+    "api/send-mail.ts": {
+      "maxDuration": 15
+    }
+  }
+}
