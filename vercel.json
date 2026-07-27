@@ -1,7 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "next build",
-  "outputDirectory": "out",
+  "framework": null,
+  "buildCommand": null,
+  "outputDirectory": null,
   "functions": {
     "api/send-mail.ts": {
       "maxDuration": 15
