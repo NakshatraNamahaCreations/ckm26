@@ -16,6 +16,7 @@ const NAV_PRODUCTS = PRODUCT_CATEGORIES.map((c) => ({
 function QuoteModal({ onClose }: { onClose: () => void }) {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -23,10 +24,37 @@ function QuoteModal({ onClose }: { onClose: () => void }) {
     return () => { document.body.style.overflow = ""; };
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    const payload = {
+      name: String(fd.get("name") ?? ""),
+      company: String(fd.get("company") ?? ""),
+      email: String(fd.get("email") ?? ""),
+      phone: String(fd.get("phone") ?? ""),
+      commodity: String(fd.get("product") ?? ""),
+      message: String(fd.get("message") ?? ""),
+      source: "navbar",
+    };
     setSubmitting(true);
-    setTimeout(() => { setSubmitting(false); setSubmitted(true); }, 1200);
+    setError(null);
+    try {
+      const endpoint = process.env.NEXT_PUBLIC_MAIL_ENDPOINT ?? "/api/send-mail";
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) {
+        const data = (await res.json().catch(() => null)) as { error?: string } | null;
+        throw new Error(data?.error ?? `Request failed (${res.status})`);
+      }
+      setSubmitted(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -84,44 +112,50 @@ function QuoteModal({ onClose }: { onClose: () => void }) {
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">Full Name *</label>
-                    <input required type="text" placeholder="Jane Smith"
+                    <input required name="name" type="text" placeholder="Jane Smith"
                       className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-black placeholder-gray-300 focus:border-[#d90928] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#d90928]/10 transition-all" />
                   </div>
                   <div>
                     <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">Company</label>
-                    <input type="text" placeholder="Your Company"
+                    <input name="company" type="text" placeholder="Your Company"
                       className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-black placeholder-gray-300 focus:border-[#d90928] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#d90928]/10 transition-all" />
                   </div>
                 </div>
 
                 <div>
                   <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">Email *</label>
-                  <input required type="email" placeholder="you@company.com"
+                  <input required name="email" type="email" placeholder="you@company.com"
                     className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-black placeholder-gray-300 focus:border-[#d90928] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#d90928]/10 transition-all" />
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">Phone</label>
-                    <input type="tel" placeholder="+1 555 000 0000"
+                    <input name="phone" type="tel" placeholder="+1 555 000 0000"
                       className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-black placeholder-gray-300 focus:border-[#d90928] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#d90928]/10 transition-all" />
                   </div>
                   <div>
                     <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">Product</label>
-                    <select className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-black focus:border-[#d90928] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#d90928]/10 transition-all appearance-none">
+                    <select name="product" className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-black focus:border-[#d90928] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#d90928]/10 transition-all appearance-none">
                       {NAV_PRODUCTS.map((p) => (
-                        <option key={p.id}>{p.title}</option>
+                        <option key={p.id} value={p.title}>{p.title}</option>
                       ))}
-                      <option>Other</option>
+                      <option value="Other">Other</option>
                     </select>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">Message</label>
-                  <textarea rows={3} placeholder="Quantity, destination, packaging preferences..."
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">Message *</label>
+                  <textarea required name="message" rows={3} placeholder="Quantity, destination, packaging preferences..."
                     className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-black placeholder-gray-300 focus:border-[#d90928] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#d90928]/10 transition-all resize-none" />
                 </div>
+
+                {error && (
+                  <div role="alert" className="rounded-xl border border-[#d90928]/40 bg-[#d90928]/5 px-4 py-3 text-xs font-medium text-[#d90928]">
+                    {error}
+                  </div>
+                )}
 
                 <button type="submit" disabled={submitting}
                   className="w-full rounded-full bg-[#d90928] text-white py-4 text-sm font-bold shadow-lg shadow-[#d90928]/25 hover:bg-[#aa0000] hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed">

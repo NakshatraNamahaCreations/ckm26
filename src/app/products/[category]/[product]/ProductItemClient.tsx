@@ -55,11 +55,42 @@ const Icon = {
 function EnquiryForm({ category, productName }: { category: Category; productName: string }) {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    const payload = {
+      name: String(fd.get("name") ?? ""),
+      company: String(fd.get("company") ?? ""),
+      email: String(fd.get("email") ?? ""),
+      phone: String(fd.get("phone") ?? ""),
+      country: String(fd.get("country") ?? ""),
+      quantity: String(fd.get("quantity") ?? ""),
+      message: String(fd.get("message") ?? ""),
+      productName,
+      category: category.title,
+      source: "product",
+    };
     setSubmitting(true);
-    setTimeout(() => { setSubmitting(false); setSubmitted(true); }, 1400);
+    setError(null);
+    try {
+      const endpoint = process.env.NEXT_PUBLIC_MAIL_ENDPOINT ?? "/api/send-mail";
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) {
+        const data = (await res.json().catch(() => null)) as { error?: string } | null;
+        throw new Error(data?.error ?? `Request failed (${res.status})`);
+      }
+      setSubmitted(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (submitted) {
@@ -93,14 +124,14 @@ function EnquiryForm({ category, productName }: { category: Category; productNam
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1">Full Name *</label>
-          <input required type="text" placeholder="Jane Smith"
+          <input required name="name" type="text" placeholder="Jane Smith"
             className="w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2.5 text-sm text-gray-900 placeholder-gray-300 focus:outline-none focus:bg-white transition-all"
             onFocus={e => { e.target.style.borderColor = category.color; e.target.style.boxShadow = `0 0 0 3px ${category.color}15`; }}
             onBlur={e => { e.target.style.borderColor = ""; e.target.style.boxShadow = ""; }} />
         </div>
         <div>
           <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1">Company</label>
-          <input type="text" placeholder="Your Company"
+          <input name="company" type="text" placeholder="Your Company"
             className="w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2.5 text-sm text-gray-900 placeholder-gray-300 focus:outline-none focus:bg-white transition-all"
             onFocus={e => { e.target.style.borderColor = category.color; e.target.style.boxShadow = `0 0 0 3px ${category.color}15`; }}
             onBlur={e => { e.target.style.borderColor = ""; e.target.style.boxShadow = ""; }} />
@@ -109,7 +140,7 @@ function EnquiryForm({ category, productName }: { category: Category; productNam
 
       <div>
         <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1">Email *</label>
-        <input required type="email" placeholder="you@company.com"
+        <input required name="email" type="email" placeholder="you@company.com"
           className="w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2.5 text-sm text-gray-900 placeholder-gray-300 focus:outline-none focus:bg-white transition-all"
           onFocus={e => { e.target.style.borderColor = category.color; e.target.style.boxShadow = `0 0 0 3px ${category.color}15`; }}
           onBlur={e => { e.target.style.borderColor = ""; e.target.style.boxShadow = ""; }} />
@@ -118,14 +149,14 @@ function EnquiryForm({ category, productName }: { category: Category; productNam
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1">Phone</label>
-          <input type="tel" placeholder="+1 555 000 0000"
+          <input name="phone" type="tel" placeholder="+1 555 000 0000"
             className="w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2.5 text-sm text-gray-900 placeholder-gray-300 focus:outline-none focus:bg-white transition-all"
             onFocus={e => { e.target.style.borderColor = category.color; e.target.style.boxShadow = `0 0 0 3px ${category.color}15`; }}
             onBlur={e => { e.target.style.borderColor = ""; e.target.style.boxShadow = ""; }} />
         </div>
         <div>
           <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1">Country</label>
-          <input type="text" placeholder="Destination country"
+          <input name="country" type="text" placeholder="Destination country"
             className="w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2.5 text-sm text-gray-900 placeholder-gray-300 focus:outline-none focus:bg-white transition-all"
             onFocus={e => { e.target.style.borderColor = category.color; e.target.style.boxShadow = `0 0 0 3px ${category.color}15`; }}
             onBlur={e => { e.target.style.borderColor = ""; e.target.style.boxShadow = ""; }} />
@@ -141,24 +172,30 @@ function EnquiryForm({ category, productName }: { category: Category; productNam
           <span className="h-2 w-2 rounded-full shrink-0" style={{ background: category.color }} />
           <span className="truncate">{productName}</span>
         </div>
-        <input type="hidden" name="product" value={productName} />
       </div>
 
       <div>
         <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1">Quantity Required</label>
-        <input type="text" placeholder="e.g. 5 MT, 1 container, 10,000 kg"
+        <input name="quantity" type="text" placeholder="e.g. 5 MT, 1 container, 10,000 kg"
           className="w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2.5 text-sm text-gray-900 placeholder-gray-300 focus:outline-none focus:bg-white transition-all"
           onFocus={e => { e.target.style.borderColor = category.color; e.target.style.boxShadow = `0 0 0 3px ${category.color}15`; }}
           onBlur={e => { e.target.style.borderColor = ""; e.target.style.boxShadow = ""; }} />
       </div>
 
       <div>
-        <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1">Message / Requirements</label>
-        <textarea rows={3} placeholder="Grade, packaging, delivery terms, special requirements..."
+        <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1">Message / Requirements *</label>
+        <textarea required name="message" rows={3} placeholder="Grade, packaging, delivery terms, special requirements..."
           className="w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2.5 text-sm text-gray-900 placeholder-gray-300 focus:outline-none focus:bg-white transition-all resize-none"
           onFocus={e => { e.target.style.borderColor = category.color; e.target.style.boxShadow = `0 0 0 3px ${category.color}15`; }}
           onBlur={e => { e.target.style.borderColor = ""; e.target.style.boxShadow = ""; }} />
       </div>
+
+      {error && (
+        <div role="alert" className="rounded-xl border px-4 py-3 text-xs font-medium"
+          style={{ borderColor: `${category.color}55`, background: `${category.color}0d`, color: category.color }}>
+          {error}
+        </div>
+      )}
 
       <button
         type="submit"
