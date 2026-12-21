@@ -191,6 +191,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   });
 
   try {
+    await transporter.verify();
     await transporter.sendMail({
       from: `"CKM Website" <${smtpUser}>`,
       to: RECIPIENT,
@@ -200,8 +201,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       text: buildText(data),
     });
   } catch (err) {
+    const detail = err instanceof Error ? `${err.name}: ${err.message}` : String(err);
     console.error("nodemailer send failed", err);
-    return res.status(502).json({ error: "Failed to send mail" });
+    return res.status(502).json({ error: "Failed to send mail", detail });
   }
 
   return res.status(200).json({ ok: true });

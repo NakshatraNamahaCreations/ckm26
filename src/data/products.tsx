@@ -36,58 +36,7 @@ export type ProductCategory = {
 };
 
 export const PRODUCT_CATEGORIES: ProductCategory[] = [
-  {
-    id: "tea",
-    title: "Tea",
-    badge: "Tea Board of India",
-    tagline: "Single-origin Indian teas, globally certified.",
-    description:
-      "We source premium Assam, Darjeeling and Nilgiri teas directly from estate gardens registered with the Tea Board of India. From first-flush specialties to bulk CTC grades, every lot is tested for quality, moisture and purity before export.",
-    count: "8+ varieties",
-    navCount: "8+ varieties",
-    image: "https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=900&q=80",
-    color: "#16a34a",
-    lightBg: "#f0fdf4",
-    items: ["Assam CTC & Orthodox", "Darjeeling First Flush", "Darjeeling Second Flush", "Nilgiri Orthodox", "Green Tea", "White Tea", "Specialty Blends", "Dust & Fannings"],
-    certifications: ["Tea Board of India", "FSSAI", "Organic Available"],
-    features: [
-      { label: "Origin", value: "Assam, Darjeeling, Nilgiri" },
-      { label: "Min. Order", value: "500 kg per grade" },
-      { label: "Packaging", value: "Jute / PP / Foil bags" },
-      { label: "Lead Time", value: "10–14 business days" },
-    ],
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
-        <path d="M17 8h1a4 4 0 0 1 0 8h-1" /><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" /><line x1="6" y1="2" x2="6" y2="4" /><line x1="10" y1="2" x2="10" y2="4" /><line x1="14" y1="2" x2="14" y2="4" />
-      </svg>
-    ),
-  },
-  {
-    id: "coffee",
-    title: "Coffee",
-    badge: "Coffee Board of India",
-    tagline: "Arabica & Robusta from India's finest estates.",
-    description:
-      "Karnataka, Kerala and Tamil Nadu produce some of the world's most sought-after Arabica and Robusta beans. We source green and processed coffee directly from Coffee Board–registered growers and exporters with full traceability.",
-    count: "6+ grades",
-    navCount: "6+ grades",
-    image: "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=900&q=80",
-    color: "#92400e",
-    lightBg: "#fffbeb",
-    items: ["Arabica Plantation A/B/C", "Robusta Cherry AB", "Monsooned Malabar", "Specialty Micro-lots", "Green Coffee Beans", "Processed / Roasted"],
-    certifications: ["Coffee Board India", "Rainforest Alliance", "UTZ Available"],
-    features: [
-      { label: "Origin", value: "Karnataka, Kerala, Tamil Nadu" },
-      { label: "Min. Order", value: "1 MT green beans" },
-      { label: "Packaging", value: "60 kg GrainPro / jute bags" },
-      { label: "Lead Time", value: "12–18 business days" },
-    ],
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
-        <path d="M18 8h1a4 4 0 0 1 0 8h-1" /><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z" /><line x1="6" y1="2" x2="6" y2="4" /><line x1="10" y1="2" x2="10" y2="4" /><line x1="14" y1="2" x2="14" y2="4" />
-      </svg>
-    ),
-  },
+ 
   {
     id: "spices",
     title: "Spices",
@@ -137,6 +86,138 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
         <path d="M12 2a10 10 0 0 1 0 20" /><path d="M12 2a10 10 0 0 0 0 20" /><path d="M2 12h20" /><path d="M12 2c-2.5 2.5-4 6-4 10s1.5 7.5 4 10" /><path d="M12 2c2.5 2.5 4 6 4 10s-1.5 7.5-4 10" />
+      </svg>
+    ),
+  },
+    {
+    id: "garments",
+    title: "Garments",
+    badge: "AEPC Registered",
+    tagline: "Ready-made apparel from India's textile hubs.",
+    description:
+      "AEPC-registered ready-made garments manufactured in Tirupur, Ludhiana and Bengaluru. We export knits, woven and home textiles in cotton, linen and blended fabrics — with OEKO-TEX and GOTS options for sustainable, compliant supply chains.",
+    count: "15+ categories",
+    navCount: "15+ categories",
+    image: "/wardrobe-im.jpeg",
+    color: "#7c3aed",
+    lightBg: "#faf5ff",
+    items: ["Men's T-Shirts & Polos", "Women's Tops & Tees", "Kids Wear", "Knitted Innerwear", "Woven Shirts", "Denim & Trousers", "Home Textiles", "Cotton Bed Linen"],
+    certifications: ["AEPC", "OEKO-TEX", "GOTS Available", "SEDEX / BSCI"],
+    features: [
+      { label: "Origin", value: "Tirupur, Ludhiana, Bengaluru" },
+      { label: "Min. Order", value: "500 pcs per style" },
+      { label: "Packaging", value: "Polybag / cartons" },
+      { label: "Lead Time", value: "30–45 business days" },
+    ],
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
+        <path d="M9 3 4 7v4l3-1v11h10V10l3 1V7l-5-4-3 2-3-2z" />
+      </svg>
+    ),
+  },
+  {
+    id: "leather",
+    title: "Leather",
+    badge: "CLE Certified",
+    tagline: "Finished leather & goods from Indian tanneries.",
+    description:
+      "Council for Leather Exports (CLE)–certified finished leather, footwear, gloves and accessories crafted in Chennai, Kanpur and Kolkata clusters. Sourced from LWG-audited tanneries with full compliance for EU REACH and US import regulations.",
+    count: "8+ categories",
+    navCount: "8+ categories",
+    image: "/leathe.jpeg",
+    color: "#78350f",
+    lightBg: "#fef3c7",
+    items: ["Finished Leather", "Leather Footwear", "Leather Gloves", "Leather Bags & Wallets", "Leather Belts", "Industrial Safety Gloves", "Leather Garments", "Leather Accessories"],
+    certifications: ["CLE India", "LWG Audited", "REACH Compliant", "SEDEX"],
+    features: [
+      { label: "Origin", value: "Chennai, Kanpur, Kolkata" },
+      { label: "Min. Order", value: "200 pcs / 500 sq ft leather" },
+      { label: "Packaging", value: "Cartons / pallets" },
+      { label: "Lead Time", value: "21–30 business days" },
+    ],
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
+        <path d="M5 8h14l-1 12H6L5 8z" /><path d="M9 8V5a3 3 0 0 1 6 0v3" /><path d="M9 13h6" />
+      </svg>
+    ),
+  },
+  {
+    id: "shoes",
+    title: "Branded Shoes",
+    badge: "AEPC Registered",
+    tagline: "Footwear from India's top manufacturers.",
+    description:
+    "We source premium sports, running, casual, and lifestyle shoes from leading global brands, ensuring quality, comfort, and style.",
+    count: "7+ brands",
+    navCount: "7+ brands",
+    image: "/shoes1.jfif",
+    color: "#1e3a8a",
+    lightBg: "#e0e7ff",
+    items: ["Nike", "Adidas", "Asics", "PUMA", "Lacoste", "Newbalance", "Sketchers", "Converse"],
+    certifications: ["AEPC", "ISO Certified", "Global Brands"],
+    features: [
+      { label: "Brands", value: "Nike, Adidas, ASICS, PUMA & more" },
+      { label: "Categories", value: "Sports, Running & Casual Shoes" },
+      { label: "Quality", value: "Premium Branded Footwear" },
+      { label: "Style", value: "Latest Designs & Collections" },
+],
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
+        <path d="M2 17h16.5a1.5 1.5 0 0 0 1.5-1.5v-1a1 1 0 0 0-.6-.9L16 12l-2-5H8L6 12l-4 1.5A1 1 0 0 0 2 14.5V17z" />
+        <path d="M8 7h6" />
+        <path d="M10 12h4" />
+      </svg>
+    ),
+  },
+   {
+    id: "tea",
+    title: "Tea",
+    badge: "Tea Board of India",
+    tagline: "Single-origin Indian teas, globally certified.",
+    description:
+      "We source premium Assam, Darjeeling and Nilgiri teas directly from estate gardens registered with the Tea Board of India. From first-flush specialties to bulk CTC grades, every lot is tested for quality, moisture and purity before export.",
+    count: "8+ varieties",
+    navCount: "8+ varieties",
+    image: "https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=900&q=80",
+    color: "#16a34a",
+    lightBg: "#f0fdf4",
+    items: ["Assam CTC & Orthodox", "Darjeeling First Flush", "Darjeeling Second Flush", "Nilgiri Orthodox", "Green Tea", "White Tea", "Specialty Blends", "Dust & Fannings"],
+    certifications: ["Tea Board of India", "FSSAI", "Organic Available"],
+    features: [
+      { label: "Origin", value: "Assam, Darjeeling, Nilgiri" },
+      { label: "Min. Order", value: "500 kg per grade" },
+      { label: "Packaging", value: "Jute / PP / Foil bags" },
+      { label: "Lead Time", value: "10–14 business days" },
+    ],
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
+        <path d="M17 8h1a4 4 0 0 1 0 8h-1" /><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" /><line x1="6" y1="2" x2="6" y2="4" /><line x1="10" y1="2" x2="10" y2="4" /><line x1="14" y1="2" x2="14" y2="4" />
+      </svg>
+    ),
+  },
+  {
+    id: "coffee",
+    title: "Coffee",
+    badge: "Coffee Board of India",
+    tagline: "Arabica & Robusta from India's finest estates.",
+    description:
+      "Karnataka, Kerala and Tamil Nadu produce some of the world's most sought-after Arabica and Robusta beans. We source green and processed coffee directly from Coffee Board–registered growers and exporters with full traceability.",
+    count: "6+ grades",
+    navCount: "6+ grades",
+    image: "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=900&q=80",
+    color: "#92400e",
+    lightBg: "#fffbeb",
+    items: ["Arabica Plantation A/B/C", "Robusta Cherry AB", "Monsooned Malabar", "Specialty Micro-lots", "Green Coffee Beans", "Processed / Roasted"],
+    certifications: ["Coffee Board India", "Rainforest Alliance", "UTZ Available"],
+    features: [
+      { label: "Origin", value: "Karnataka, Kerala, Tamil Nadu" },
+      { label: "Min. Order", value: "1 MT green beans" },
+      { label: "Packaging", value: "60 kg GrainPro / jute bags" },
+      { label: "Lead Time", value: "12–18 business days" },
+    ],
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
+        <path d="M18 8h1a4 4 0 0 1 0 8h-1" /><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z" /><line x1="6" y1="2" x2="6" y2="4" /><line x1="10" y1="2" x2="10" y2="4" /><line x1="14" y1="2" x2="14" y2="4" />
       </svg>
     ),
   },
@@ -301,58 +382,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       </svg>
     ),
   },
-  {
-    id: "garments",
-    title: "Garments",
-    badge: "AEPC Registered",
-    tagline: "Ready-made apparel from India's textile hubs.",
-    description:
-      "AEPC-registered ready-made garments manufactured in Tirupur, Ludhiana and Bengaluru. We export knits, woven and home textiles in cotton, linen and blended fabrics — with OEKO-TEX and GOTS options for sustainable, compliant supply chains.",
-    count: "15+ categories",
-    navCount: "15+ categories",
-    image: "/wardrobe-im.jpeg",
-    color: "#7c3aed",
-    lightBg: "#faf5ff",
-    items: ["Men's T-Shirts & Polos", "Women's Tops & Tees", "Kids Wear", "Knitted Innerwear", "Woven Shirts", "Denim & Trousers", "Home Textiles", "Cotton Bed Linen"],
-    certifications: ["AEPC", "OEKO-TEX", "GOTS Available", "SEDEX / BSCI"],
-    features: [
-      { label: "Origin", value: "Tirupur, Ludhiana, Bengaluru" },
-      { label: "Min. Order", value: "500 pcs per style" },
-      { label: "Packaging", value: "Polybag / cartons" },
-      { label: "Lead Time", value: "30–45 business days" },
-    ],
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
-        <path d="M9 3 4 7v4l3-1v11h10V10l3 1V7l-5-4-3 2-3-2z" />
-      </svg>
-    ),
-  },
-  {
-    id: "leather",
-    title: "Leather",
-    badge: "CLE Certified",
-    tagline: "Finished leather & goods from Indian tanneries.",
-    description:
-      "Council for Leather Exports (CLE)–certified finished leather, footwear, gloves and accessories crafted in Chennai, Kanpur and Kolkata clusters. Sourced from LWG-audited tanneries with full compliance for EU REACH and US import regulations.",
-    count: "8+ categories",
-    navCount: "8+ categories",
-    image: "/leathe.jpeg",
-    color: "#78350f",
-    lightBg: "#fef3c7",
-    items: ["Finished Leather", "Leather Footwear", "Leather Gloves", "Leather Bags & Wallets", "Leather Belts", "Industrial Safety Gloves", "Leather Garments", "Leather Accessories"],
-    certifications: ["CLE India", "LWG Audited", "REACH Compliant", "SEDEX"],
-    features: [
-      { label: "Origin", value: "Chennai, Kanpur, Kolkata" },
-      { label: "Min. Order", value: "200 pcs / 500 sq ft leather" },
-      { label: "Packaging", value: "Cartons / pallets" },
-      { label: "Lead Time", value: "21–30 business days" },
-    ],
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
-        <path d="M5 8h14l-1 12H6L5 8z" /><path d="M9 8V5a3 3 0 0 1 6 0v3" /><path d="M9 13h6" />
-      </svg>
-    ),
-  },
+
   {
     id: "marine",
     title: "Marine",

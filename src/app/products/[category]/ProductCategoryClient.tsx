@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PRODUCT_CATEGORIES, slugify } from "@/data/products";
@@ -54,7 +54,7 @@ function EnquiryForm({ product }: { product: Product }) {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: { preventDefault(): void; currentTarget: HTMLFormElement }) => {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const payload = {
@@ -119,8 +119,8 @@ function EnquiryForm({ product }: { product: Product }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="p-6 space-y-4">
-      <div className="grid grid-cols-2 gap-3">
+    <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1">Full Name *</label>
           <input required name="name" type="text" placeholder="Jane Smith"
@@ -282,20 +282,20 @@ export function ProductCategoryClient({ category }: { category: string }) {
               className="transition-all duration-700"
               style={{ opacity: loaded ? 1 : 0, transform: loaded ? "translateY(0)" : "translateY(24px)", transitionDelay: "100ms" }}
             >
-              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-black text-white leading-[0.95] tracking-tighter mb-3 sm:mb-4">
+              <h1 className="text-3xl sm:text-5xl lg:text-7xl font-black text-white leading-[0.95] tracking-tighter mb-3 sm:mb-4">
                 {product.title}
               </h1>
-              <p className="text-base sm:text-lg text-white/60 leading-relaxed max-w-md mb-6 sm:mb-8">
+              <p className="text-sm sm:text-lg text-white/60 leading-relaxed max-w-md mb-5 sm:mb-8">
                 {product.tagline}
               </p>
 
               <div className="flex flex-wrap gap-2">
                 {product.features.map((f) => (
                   <div key={f.label}
-                    className="flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-4 py-2 backdrop-blur-sm">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-white/50">{f.label}</span>
+                    className="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/8 px-3 py-1.5 backdrop-blur-sm">
+                    <span className="text-[9px] font-bold uppercase tracking-wider text-white/50">{f.label}</span>
                     <span className="h-3 w-px bg-white/20" />
-                    <span className="text-[11px] font-bold text-white">{f.value}</span>
+                    <span className="text-[10px] font-bold text-white">{f.value}</span>
                   </div>
                 ))}
               </div>
@@ -303,21 +303,21 @@ export function ProductCategoryClient({ category }: { category: string }) {
 
             {/* stat cluster */}
             <div
-              className="flex justify-end gap-4 transition-all duration-700"
+              className="grid grid-cols-3 gap-2 sm:gap-4 transition-all duration-700"
               style={{ opacity: loaded ? 1 : 0, transform: loaded ? "translateY(0)" : "translateY(24px)", transitionDelay: "220ms" }}
             >
-              <div className="rounded-2xl bg-white/8 border border-white/12 backdrop-blur-sm p-5 text-center min-w-[110px]">
-                <div className="text-3xl font-black text-white">{product.count.split("+")[0]}+</div>
-                <div className="text-[10px] font-bold uppercase tracking-wider text-white/50 mt-1">Varieties</div>
+              <div className="rounded-2xl bg-white/8 border border-white/12 backdrop-blur-sm p-3 sm:p-5 text-center">
+                <div className="text-2xl sm:text-3xl font-black text-white">{product.count.split("+")[0]}+</div>
+                <div className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-white/50 mt-1">Varieties</div>
               </div>
-              <div className="rounded-2xl border p-5 text-center min-w-[110px]"
+              <div className="rounded-2xl border p-3 sm:p-5 text-center"
                 style={{ background: `${product.color}25`, borderColor: `${product.color}50` }}>
-                <div className="text-3xl font-black" style={{ color: product.color }}>{product.certifications.length}</div>
-                <div className="text-[10px] font-bold uppercase tracking-wider text-white/50 mt-1">Certifications</div>
+                <div className="text-2xl sm:text-3xl font-black" style={{ color: product.color }}>{product.certifications.length}</div>
+                <div className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-white/50 mt-1">Certifications</div>
               </div>
-              <div className="rounded-2xl bg-white/8 border border-white/12 backdrop-blur-sm p-5 text-center min-w-[110px]">
-                <div className="text-3xl font-black text-white">25+</div>
-                <div className="text-[10px] font-bold uppercase tracking-wider text-white/50 mt-1">Countries</div>
+              <div className="rounded-2xl bg-white/8 border border-white/12 backdrop-blur-sm p-3 sm:p-5 text-center">
+                <div className="text-2xl sm:text-3xl font-black text-white">25+</div>
+                <div className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-white/50 mt-1">Countries</div>
               </div>
             </div>
           </div>

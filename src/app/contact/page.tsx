@@ -23,7 +23,7 @@ export default function ContactPage() {
     setIsLoaded(true);
   }, []);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: { preventDefault(): void }) => {
     e.preventDefault();
     setIsSubmitting(true);
     setSubmitError(null);
@@ -339,6 +339,34 @@ export default function ContactPage() {
           </div>
         </section>
 
+        {/* GOOGLE MAP SECTION */}
+        <section className="relative -mb-px">
+          {/* top fade to blend with section above */}
+          <div className="absolute top-0 inset-x-0 h-20 bg-gradient-to-b from-black to-transparent z-10 pointer-events-none" />
+
+          {/* floating label */}
+          <div className="absolute top-6 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap">
+            <div className="flex items-center gap-2 bg-black/80 backdrop-blur-md border border-white/10 rounded-full px-5 py-2.5 shadow-xl">
+              <span className="h-2 w-2 rounded-full bg-[#d90928] animate-pulse" />
+              <span className="text-xs font-bold uppercase tracking-widest text-white/80">
+                Our Location · Chennai, India
+              </span>
+            </div>
+          </div>
+
+          <div className="w-full h-[380px] sm:h-[460px] lg:h-[520px] overflow-hidden">
+            <iframe
+              title="CKM Exports and Imports — Chennai Office"
+              src="https://maps.google.com/maps?q=port+road+chennai+tamil+nadu+india&t=&z=14&ie=UTF8&iwloc=&output=embed"
+              className="w-full h-full border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+
+          {/* bottom fade into footer */}
+          <div className="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-black to-transparent pointer-events-none" />
+        </section>
       </main>
 
       <Footer />

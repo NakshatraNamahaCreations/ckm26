@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PRODUCT_CATEGORIES, slugify } from "@/data/products";
 
 type Category = {
@@ -13,16 +13,7 @@ type Category = {
 };
 
 const CATEGORIES: Category[] = [
-  {
-    title: "Tea", slug: "tea", items: "8+ varieties",
-    img: "https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=400&q=75",
-    ring: "#16a34a", bg: "#dcfce7",
-  },
-  {
-    title: "Coffee", slug: "coffee", items: "6+ grades",
-    img: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=400&q=75",
-    ring: "#92400e", bg: "#fef3c7",
-  },
+  
   {
     title: "Spices", slug: "spices", items: "20+ items",
     img: "https://images.unsplash.com/photo-1532336414038-cf19250c5757?auto=format&fit=crop&w=400&q=75",
@@ -42,6 +33,21 @@ const CATEGORIES: Category[] = [
     title: "Leather", slug: "leather", items: "7+ products",
     img: "/leathe.jpeg",
     ring: "#854d0e", bg: "#fff7ed",
+  },
+  {
+    title: "Branded Shoes", slug: "shoes", items: "5+ brands",
+    img: "/shoes1.jfif",
+    ring: "#1e3a8a", bg: "#e0e7ff",
+  },
+  {
+    title: "Tea", slug: "tea", items: "8+ varieties",
+    img: "https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=400&q=75",
+    ring: "#16a34a", bg: "#dcfce7",
+  },
+  {
+    title: "Coffee", slug: "coffee", items: "6+ grades",
+    img: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=400&q=75",
+    ring: "#92400e", bg: "#fef3c7",
   },
   {
     title: "Coir", slug: "coir", items: "6+ products",
@@ -81,6 +87,11 @@ export function CategoriesCarousel() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [isCoarsePointer, setIsCoarsePointer] = useState(false);
 
+  const dragStartX = useRef(0);
+  const dragDelta = useRef(0);
+  const wasDragged = useRef(false);
+  const wheelCooldown = useRef(false);
+
   useEffect(() => {
     const setView = () => {
       const w = window.innerWidth;
@@ -119,8 +130,59 @@ export function CategoriesCarousel() {
   const safeIndex = Math.min(index, maxIndex);
   const slideWidth = 100 / perView;
 
-  const prev = () => setIndex(Math.max(0, safeIndex - 1));
-  const next = () => setIndex(Math.min(maxIndex, safeIndex + 1));
+  const prev = () => {
+    const n = Math.max(0, safeIndex - 1);
+    setIndex(n);
+    setActiveIdx(n);
+  };
+  const next = () => {
+    const n = Math.min(maxIndex, safeIndex + 1);
+    setIndex(n);
+    setActiveIdx(n);
+  };
+
+  const commitDrag = () => {
+    if (Math.abs(dragDelta.current) > 40) {
+      if (dragDelta.current < 0) next();
+      else prev();
+    }
+    setTimeout(() => { wasDragged.current = false; }, 0);
+  };
+
+  // Touch (mobile)
+  const handleTouchStart = (e: React.TouchEvent) => {
+    dragStartX.current = e.touches[0].clientX;
+    dragDelta.current = 0;
+    wasDragged.current = false;
+  };
+  const handleTouchMove = (e: React.TouchEvent) => {
+    dragDelta.current = e.touches[0].clientX - dragStartX.current;
+    if (Math.abs(dragDelta.current) > 8) wasDragged.current = true;
+  };
+  const handleTouchEnd = commitDrag;
+
+  // Mouse (desktop)
+  const handleMouseDown = (e: React.MouseEvent) => {
+    dragStartX.current = e.clientX;
+    dragDelta.current = 0;
+    wasDragged.current = false;
+  };
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (e.buttons === 0) return;
+    dragDelta.current = e.clientX - dragStartX.current;
+    if (Math.abs(dragDelta.current) > 8) wasDragged.current = true;
+  };
+  const handleMouseUp = commitDrag;
+
+  // Wheel / trackpad scroll
+  const handleWheel = (e: React.WheelEvent) => {
+    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (Math.abs(delta) < 10) return;
+    if (wheelCooldown.current) return;
+    wheelCooldown.current = true;
+    if (delta > 0) next(); else prev();
+    setTimeout(() => { wheelCooldown.current = false; }, 400);
+  };
 
   const active = CATEGORIES[activeIdx];
 
@@ -138,15 +200,15 @@ export function CategoriesCarousel() {
           </h2>
         </div>
 
-        <div className="hidden sm:flex items-center gap-2">
+        <div className="flex items-center gap-3">
           <button
             type="button"
             aria-label="Previous"
             onClick={prev}
             disabled={safeIndex === 0}
-            className="h-11 w-11 rounded-xl border border-line bg-white text-ink hover:bg-brand hover:text-white hover:border-brand disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-ink disabled:hover:border-line transition-colors inline-flex items-center justify-center"
+            className="h-10 w-10 rounded-full border-2 border-line bg-white text-ink hover:border-brand hover:text-brand disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-200 inline-flex items-center justify-center shadow-sm hover:shadow-md"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
               <path d="M15 18l-6-6 6-6" />
             </svg>
           </button>
@@ -155,9 +217,9 @@ export function CategoriesCarousel() {
             aria-label="Next"
             onClick={next}
             disabled={safeIndex === maxIndex}
-            className="h-11 w-11 rounded-xl border border-line bg-white text-ink hover:bg-brand hover:text-white hover:border-brand disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-ink disabled:hover:border-line transition-colors inline-flex items-center justify-center"
+            className="h-10 w-10 rounded-full bg-brand text-white disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-200 inline-flex items-center justify-center shadow-md shadow-brand/40 hover:shadow-lg hover:shadow-brand/50 hover:scale-105 active:scale-95"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
               <path d="M9 6l6 6-6 6" />
             </svg>
           </button>
@@ -167,8 +229,15 @@ export function CategoriesCarousel() {
       {/* track */}
       <div className="mt-10 overflow-x-clip overflow-y-visible">
         <div
-          className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-          style={{ transform: `translateX(-${safeIndex * slideWidth}%)` }}
+          className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-grab active:cursor-grabbing select-none"
+          style={{ transform: `translateX(-${safeIndex * slideWidth}%)`, touchAction: "pan-y" }}
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+          onMouseDown={handleMouseDown}
+          onMouseMove={handleMouseMove}
+          onMouseUp={handleMouseUp}
+          onWheel={handleWheel}
         >
           {CATEGORIES.map((c, idx) => {
             const isActive = activeIdx === idx;
@@ -186,6 +255,7 @@ export function CategoriesCarousel() {
                   aria-current={isActive ? "true" : undefined}
                   aria-label={`View ${c.title} products`}
                   className="block w-full focus:outline-none"
+                  onClick={(e) => { if (wasDragged.current) e.preventDefault(); }}
                 >
                   {/* circular ring */}
                   <div
@@ -345,27 +415,6 @@ export function CategoriesCarousel() {
         </div>
       </div>
 
-      {/* mobile arrows */}
-      <div className="mt-8 flex sm:hidden items-center justify-center gap-3">
-        <button
-          type="button"
-          aria-label="Previous"
-          onClick={prev}
-          disabled={safeIndex === 0}
-          className="h-11 w-11 rounded-full border border-line bg-white text-ink hover:bg-brand hover:text-white hover:border-brand disabled:opacity-30 transition-colors inline-flex items-center justify-center"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4"><path d="M15 18l-6-6 6-6" /></svg>
-        </button>
-        <button
-          type="button"
-          aria-label="Next"
-          onClick={next}
-          disabled={safeIndex === maxIndex}
-          className="h-11 w-11 rounded-full brand-gradient text-white shadow-md shadow-brand/30 hover:-translate-y-0.5 disabled:opacity-30 disabled:hover:translate-y-0 transition-transform inline-flex items-center justify-center"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4"><path d="M9 6l6 6-6 6" /></svg>
-        </button>
-      </div>
     </div>
   );
 }

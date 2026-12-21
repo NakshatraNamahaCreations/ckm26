@@ -142,6 +142,13 @@ const featuredExports = [
     tag: "Spices Board",
     rating: "4.9",
   },
+  {
+    name: "Agri",
+    image:
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=900&q=85",
+    tag: "APEDA",
+    rating: "4.7",
+  },
   // {
   //   name: "Plantation Coffee",
   //   image:
@@ -168,13 +175,7 @@ const featuredExports = [
     tag: "Leather Exports",
     rating: "4.8",
   },
-  {
-    name: "Agri",
-    image:
-      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=900&q=85",
-    tag: "APEDA",
-    rating: "4.7",
-  },
+  
 ];
 
 const exportQualityCards = [
