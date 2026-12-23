@@ -340,10 +340,7 @@ export default function ContactPage() {
         </section>
 
         {/* GOOGLE MAP SECTION */}
-        <section className="relative -mb-px">
-          {/* top fade to blend with section above */}
-          <div className="absolute top-0 inset-x-0 h-20 bg-gradient-to-b from-black to-transparent z-10 pointer-events-none" />
-
+        <section className="relative">
           {/* floating label */}
           <div className="absolute top-6 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap">
             <div className="flex items-center gap-2 bg-black/80 backdrop-blur-md border border-white/10 rounded-full px-5 py-2.5 shadow-xl">
@@ -354,18 +351,15 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="w-full h-[380px] sm:h-[460px] lg:h-[520px] overflow-hidden">
+          <div className="w-full h-[380px] sm:h-[460px] lg:h-[520px]">
             <iframe
               title="CKM Exports and Imports — Chennai Office"
-              src="https://maps.google.com/maps?q=port+road+chennai+tamil+nadu+india&t=&z=14&ie=UTF8&iwloc=&output=embed"
+              src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3886.1250922433837!2d80.2043205750786!3d13.091257687235027!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTPCsDA1JzI4LjUiTiA4MMKwMTInMjQuOCJF!5e0!3m2!1sen!2sin!4v1798001831571!5m2!1sen!2sin"
               className="w-full h-full border-0"
               loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
+              referrerPolicy="strict-origin-when-cross-origin"
             />
           </div>
-
-          {/* bottom fade into footer */}
-          <div className="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-black to-transparent pointer-events-none" />
         </section>
       </main>
 
